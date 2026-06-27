@@ -1,0 +1,150 @@
+.table-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  backdrop-filter: blur(16px);
+}
+
+/* ── Toolbar ── */
+.table-card__toolbar {
+  padding: 20px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--border);
+}
+
+.table-card__heading { font-size: 17px; font-weight: 800; color: var(--text-primary); letter-spacing: -0.02em; }
+.table-card__count   { font-size: 12px; color: var(--text-muted); margin-top: 2px; font-weight: 500; }
+
+.table-card__search {
+  background: rgba(255,255,255,0.04);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 9px 14px;
+  color: var(--text-primary);
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+  width: 230px;
+  transition: border-color var(--transition), background var(--transition), box-shadow var(--transition);
+}
+.table-card__search::placeholder { color: var(--text-muted); }
+.table-card__search:focus {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: 0 0 0 4px rgba(139,92,246,0.08);
+}
+
+/* ── Empty ── */
+.table-card__empty {
+  padding: 60px 24px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 2;
+}
+.table-card__empty-icon { font-size: 44px; display: block; margin-bottom: 10px; }
+
+/* ── Table ── */
+.table-scroll { overflow-x: auto; }
+
+.records-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: auto;
+}
+
+.records-table th {
+  padding: 13px 18px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  background: rgba(255,255,255,0.02);
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+  transition: color var(--transition);
+}
+.records-table th:hover { color: var(--text-secondary); }
+.records-table th.center { text-align: center; }
+
+.sort-icon { margin-left: 5px; font-size: 9px; opacity: 0.3; transition: opacity var(--transition); }
+.sort-icon--active { opacity: 1; color: var(--accent); }
+
+.records-table td {
+  padding: 15px 18px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  font-size: 14px;
+  transition: background var(--transition);
+}
+
+.records-table tr { transition: background var(--transition); }
+.records-table tbody tr:hover td { background: rgba(139,92,246,0.05); }
+.records-table tbody tr:last-child td { border-bottom: none; }
+
+/* ── Avatar ── */
+.student-cell { display: flex; align-items: center; gap: 12px; }
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 800;
+  color: #fff;
+  flex-shrink: 0;
+  box-shadow: 0 2px 10px var(--accent-glow);
+}
+
+.student-name  { font-weight: 600; color: var(--text-primary); }
+
+/* ── Roll / Marks ── */
+.roll-cell  { color: var(--text-muted); font-family: 'DM Mono', monospace; font-size: 13px; }
+.marks-cell { text-align: center; font-family: 'DM Mono', monospace; font-size: 15px; font-weight: 700; color: var(--text-primary); }
+.marks-denom { color: var(--text-muted); font-size: 11px; font-weight: 400; }
+
+/* ── Grade badge ── */
+.grade-cell { text-align: center; }
+.grade-badge {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: var(--radius-full);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+/* ── Action ── */
+.action-cell { text-align: center; }
+
+.btn-remove {
+  padding: 6px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  border: 1px solid rgba(244,63,94,0.2);
+  background: var(--danger-soft);
+  color: var(--danger);
+  transition: all var(--transition);
+  letter-spacing: 0.02em;
+}
+.btn-remove:hover {
+  background: var(--danger);
+  color: #fff;
+  border-color: var(--danger);
+  box-shadow: 0 4px 16px rgba(244,63,94,0.3);
+  transform: translateY(-1px);
+}
